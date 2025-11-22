@@ -1,0 +1,219 @@
+/* Definição das variáveis de cor e tamanho */
+:root {
+    --bg-page: hsl(217, 54%, 11%); /* Dark blue (main BG) */
+    --card-bg: hsl(216, 50%, 16%); /* Dark blue (card BG) */
+    --line: hsl(215, 32%, 27%);    /* Dark blue (line) */
+    --blue-text: hsl(215, 51%, 70%); /* Desaturated blue (paragraph) */
+    --cyan: hsl(178, 100%, 50%);   /* Cyan */
+    --white: hsl(0, 0%, 100%);     /* White */
+    
+    --card-width: 350px;
+    --card-radius: 15px;
+    --gap-spacing: 1rem; /* 16px */
+    --font-outfit: 'Outfit', sans-serif;
+}
+
+/* Reset / Global */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 100%; /* Base 16px */
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--bg-page);
+    color: var(--white);
+    font-family: var(--font-outfit);
+    
+    /* Centraliza o conteúdo (o main) */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- Estilização do Card (Main/Container) --- */
+
+.card {
+    width: 90%;
+    max-width: var(--card-width);
+    background-color: var(--card-bg);
+    border-radius: var(--card-radius);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2), 0 10px 20px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem; /* 24px */
+}
+
+/* Estilo da Imagem e Efeito Hover */
+.image-container {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden; /* Garante que a imagem e o overlay sigam o border-radius */
+    cursor: pointer;
+}
+
+.equilibrium {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 255, 247, 0.5); /* Cyan com 50% de opacidade */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-container:hover .overlay {
+    opacity: 1;
+}
+
+/* --- Conteúdo de Texto e Informações --- */
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; /* Espaçamento entre os blocos de texto */
+    padding-top: 1rem;
+}
+
+.title {
+    font-size: 1.5rem; /* 24px */
+    font-weight: 600;
+    transition: color 0.3s ease;
+    cursor: pointer;
+}
+
+.title:hover {
+    color: var(--cyan);
+}
+
+.description {
+    font-size: 1.125rem; /* 18px */
+    font-weight: 300;
+    color: var(--blue-text);
+    line-height: 1.5;
+}
+
+/* Detalhes de Preço e Dias */
+.info-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+}
+
+.price, .days-left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem; /* 16px */
+    font-weight: 400;
+}
+
+.price {
+    color: var(--cyan);
+    font-weight: 600;
+}
+
+.days-left {
+    color: var(--blue-text);
+}
+
+/* Linha Divisória */
+.divider {
+    border: none;
+    height: 1px;
+    background-color: var(--line);
+    margin: 0.5rem 0;
+}
+
+/* Seção de Criação */
+.creation {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 0.5rem;
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--white);
+}
+
+.creator-name {
+    font-size: 1rem; /* 16px */
+    color: var(--blue-text);
+}
+
+.highlight-name {
+    color: var(--white);
+    font-weight: 400;
+    transition: color 0.3s ease;
+    cursor: pointer;
+}
+
+.highlight-name:hover {
+    color: var(--cyan);
+}
+/* ======================================= */
+/* --- PONTO DE QUEBRA (MEDIA QUERIES) --- */
+/* ======================================= */
+
+@media (max-width: 375px) {
+
+    main{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+   
+    /* Ajusta o espaçamento interno do card para ser menor */
+    .card {
+        padding: 1rem; /* Reduz de 1.5rem (24px) para 1rem (16px) */
+        /* Permite que o card ocupe um pouco mais da largura da tela */
+        max-width: 330px; 
+
+    }
+
+    /* Reduz o tamanho da fonte do título e do parágrafo para caber melhor */
+    .title {
+        font-size: 1.25rem; /* Reduz de 1.5rem (24px) para 1.25rem (20px) */
+    }
+
+    .description {
+        font-size: 1rem; /* Reduz de 1.125rem (18px) para 1rem (16px) */
+    }
+    
+    /* Garante que os detalhes de preço e dias permaneçam em uma linha, mas mais compactos */
+    .price, .days-left {
+        font-size: 0.875rem; /* 14px */
+    }
+
+    /* Reduz o gap entre o avatar e o texto na seção creation */
+    .creation {
+        gap: 0.75rem;
+    }
+}
+@media (max-width: 450px) {
+
+    main{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+}
